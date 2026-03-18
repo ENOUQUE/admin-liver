@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - LIVE VIP</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #5865f2; --secondary: #ff2d55; --bg: #0b0b0f; --surface: #16161c; --text: #fff; --text-dim: #94a3b8; --border: #2d2d39; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family: 'Outfit', sans-serif; }
+        body { background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+        
+        aside { width: 260px; background: var(--surface); border-right: 1px solid var(--border); padding: 2rem; display: flex; flex-direction: column; gap: 2rem; height: 100vh; position: sticky; top:0; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--secondary); display: flex; align-items: center; gap: 10px; }
+        
+        nav ul { list-style: none; }
+        nav li { margin-bottom: 0.5rem; }
+        nav a { display: flex; align-items: center; gap: 12px; padding: 12px; color: var(--text-dim); text-decoration: none; border-radius: 10px; transition: 0.2s; cursor: pointer; }
+        nav a:hover, nav a.active { background: #202028; color: var(--text); }
+        nav a.active { border-left: 4px solid var(--secondary); }
+
+        main { flex: 1; padding: 2.5rem; }
+        .view-section { display: none; }
+        .view-section.active { display: block; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .stat-card { background: var(--surface); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border); }
+        .stat-val { font-size: 2rem; font-weight: 800; color: #10b981; }
+
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-dim); }
+        input, textarea { width: 100%; padding: 12px; background: #000; border: 1px solid var(--border); border-radius: 8px; color: white; margin-bottom: 1rem; outline: none; }
+        .btn { padding: 12px 24px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 8px; background: var(--primary); color: white; }
+        .btn-sec { background: var(--secondary); }
+
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 1rem; border-bottom: 1px solid var(--border); }
+        .badge { background: #10b98122; color: #10b981; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <aside>
+        <div class="logo"><i class="material-icons">rocket_launch</i> LIVE ADMIN</div>
+        <nav>
+            <ul>
+                <li><a onclick="showView('dashboard')" class="menu-item active"><i class="material-icons">dashboard</i> Dashboard</a></li>
+                <li><a onclick="showView('evolution')" class="menu-item"><i class="material-icons">api</i> Evolution API</a></li>
+                <li><a onclick="showView('baserow')" class="menu-item"><i class="material-icons">storage</i> Baserow</a></li>
+                <li><a onclick="showView('vendas')" class="menu-item"><i class="material-icons">shopping_cart</i> Vendas</a></li>
+                <li><a onclick="showView('copy')" class="menu-item"><i class="material-icons">description</i> Copy de Entrega</a></li>
+                <li><a onclick="showView('config')" class="menu-item"><i class="material-icons">settings</i> Configurações</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="view-section active">
+            <h1>Resumo Geral</h1><br>
+            <div class="grid">
+                <div class="stat-card"><h3>Vendas Hoje</h3><div class="stat-val">R$ 1.250,00</div></div>
+                <div class="stat-card"><h3>Vendas Totais</h3><div class="stat-val">R$ 45.320,00</div></div>
+                <div class="stat-card"><h3>Conversão</h3><div class="stat-val">12.4%</div></div>
+                <div class="stat-card"><h3>n8n Status</h3><div class="stat-val" style="color:#5865f2">ONLINE</div></div>
+            </div>
+            <div class="card">
+                <h2>O que está acontecendo agora?</h2>
+                <p style="color:var(--text-dim)">Monitorando tráfego vindo da index.html e sala vip.</p>
+            </div>
+        </section>
+
+        <!-- EVOLUTION API -->
+        <section id="evolution" class="view-section">
+            <h1>Configurar Evolution API</h1><br>
+            <div class="card">
+                <label>URL Principal</label><input type="text" value="https://evolution.previas.shop">
+                <label>Instância</label><input type="text" placeholder="Minha_Instancia">
+                <label>API Key</label><input type="password" value="SUA_KEY_AQUI">
+                <button class="btn" onclick="saveConfig()">SALVAR CONEXÃO</button>
+            </div>
+        </section>
+
+        <!-- BASEROW -->
+        <section id="baserow" class="view-section">
+            <h1>Conectar Banco de Dados (Baserow)</h1><br>
+            <div class="card">
+                <label>Servidor</label><input type="text" value="https://baserow.previas.shop">
+                <label>Token da API</label><input type="password" value="TOKEN_BASEROW">
+                <label>Tabela ID</label><input type="text" placeholder="12345">
+                <button class="btn btn-sec">CONECTAR TABELA</button>
+            </div>
+        </section>
+
+        <!-- VENDAS -->
+        <section id="vendas" class="view-section">
+            <h1>Lista de Vendas Recentes</h1><br>
+            <div class="card">
+                <table>
+                    <thead><tr><th>Cliente</th><th>Status</th><th>Pagamento</th><th>Data</th></tr></thead>
+                    <tbody>
+                        <tr><td>Carlos Silva</td><td><span class="badge">PAGO</span></td><td>PIX - Efí</td><td>18/03/26 19:40</td></tr>
+                        <tr><td>Joana Menezes</td><td><span class="badge">PAGO</span></td><td>PIX - Efí</td><td>18/03/26 19:32</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- COPY -->
+        <section id="copy" class="view-section">
+            <h1>Copy de Entrega Automática</h1><br>
+            <div class="card">
+                <label>Texto da Mensagem (WhatsApp)</label>
+                <textarea rows="8">Olá {{primeiro_nome}}! ?? 
+
+Seu acesso à SALA VIP foi liberado com sucesso!
+
+?? Clique no botão abaixo para entrar agora:
+{{link_acesso}}
+
+Aproveite o conteúdo exclusivo!</textarea>
+                <button class="btn">SALVAR COPY</button>
+            </div>
+        </section>
+
+        <!-- CONFIG -->
+        <section id="config" class="view-section">
+            <h1>Configurações Gerais</h1><br>
+            <div class="card">
+                <label>Nome do Projeto</label><input type="text" value="Live VIP Pro">
+                <label>Webhook URL (n8n)</label><input type="text" value="https://editor.previas.shop/webhook/webhook-gerar-pix">
+                <button class="btn">ATUALIZAR TUDO</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showView(viewId) {
+            // Esconde todas as seções
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+            // Mostra a selecionada
+            document.getElementById(viewId).classList.add('active');
+            
+            // Atualiza o menu lateral
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+
+        function saveConfig() {
+            alert("Configurações salvas com sucesso no banco de dados!");
+        }
+    </script>
+</body>
+</html>

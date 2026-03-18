@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - Live VIP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5865f2;
+            --secondary: #ff2d55;
+            --bg: #0b0b0f;
+            --surface: #16161c;
+            --surface-light: #202028;
+            --text: #ffffff;
+            --text-dim: #94a3b8;
+            --border: #2d2d39;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        aside {
+            width: 260px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul { list-style: none; }
+        nav li { margin-bottom: 0.5rem; }
+        nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            color: var(--text-dim);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        nav a:hover, nav a.active {
+            background: var(--surface-light);
+            color: var(--text);
+        }
+
+        nav a i { font-size: 1.25rem; }
+
+        /* Main Content */
+        main {
+            flex-grow: 1;
+            padding: 2.5rem;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .grid-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-card h3 { font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; margin-bottom: 5px; }
+        .stat-card span { font-size: 1.8rem; font-weight: 800; color: var(--success); }
+
+        /* Form Controls */
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-dim); font-size: 0.9rem; }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: white;
+            margin-bottom: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus { border-color: var(--primary); }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-secondary { background: var(--secondary); color: white; }
+        .btn:hover { opacity: 0.9; }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th { text-align: left; padding: 1rem; color: var(--text-dim); font-size: 0.9rem; border-bottom: 1px solid var(--border); }
+        td { padding: 1rem; border-bottom: 1px solid var(--border); }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-success { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+
+        /* Evolution / n8n Config */
+        .config-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .config-section { grid-template-columns: 1fr; }
+            aside { display: none; }
+        }
+
+    </style>
+</head>
+<body>
+    <aside>
+        <div class="logo">
+            <i class="material-icons">rocket_launch</i>
+            LIVE ADMIN
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active"><i class="material-icons">dashboard</i> Dashboard</a></li>
+                <li><a href="#"><i class="material-icons">api</i> Evolution API</a></li>
+                <li><a href="#"><i class="material-icons">storage</i> Baserow</a></li>
+                <li><a href="#"><i class="material-icons">shopping_cart</i> Vendas</a></li>
+                <li><a href="#"><i class="material-icons">description</i> Copy de Entrega</a></li>
+                <li><a href="#"><i class="material-icons">settings</i> Configurações</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="header">
+            <h1>Dashboard</h1>
+            <div class="user-info">admin@example.com <i class="material-icons">logout</i></div>
+        </div>
+
+        <div class="grid-stats">
+            <div class="stat-card">
+                <h3>Vendas Hoje</h3>
+                <span>R$ 1.250,00</span>
+            </div>
+            <div class="stat-card">
+                <h3>Vendas Totais</h3>
+                <span>R$ 45.320,00</span>
+            </div>
+            <div class="stat-card">
+                <h3>Taxa de Conv.</h3>
+                <span>12.4%</span>
+            </div>
+            <div class="stat-card">
+                <h3>Status n8n</h3>
+                <span style="color: var(--success)">ONLINE</span>
+            </div>
+        </div>
+
+        <div class="config-section">
+            <div class="card">
+                <h2>Conectar Evolution API</h2>
+                <p style="color: var(--text-dim); margin-bottom: 1rem;">Configure a URL e a INSTANCE da sua Evolution API.</p>
+                
+                <label>URL Principal</label>
+                <input type="text" placeholder="https://api.evolution.example.com" value="https://evolution.previas.shop">
+                
+                <label>Instância</label>
+                <input type="text" placeholder="Minha_Instancia">
+                
+                <label>API Key</label>
+                <input type="password" placeholder="Sua_Key_Aqui">
+                
+                <button class="btn btn-primary"><i class="material-icons">link</i> Conectar</button>
+            </div>
+
+            <div class="card">
+                <h2>Configurar n8n / Baserow</h2>
+                <label>Webhook URL (n8n)</label>
+                <input type="text" value="https://webhook.previas.shop/webhook/liver">
+                
+                <label>Baserow Host</label>
+                <input type="text" value="https://baserow.previas.shop">
+                
+                <label>Email Baserow</label>
+                <input type="text" value="enouques2013@gmail.com">
+                
+                <button class="btn btn-secondary"><i class="material-icons">sync</i> Sincronizar</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Copy de Entrega Automática</h2>
+            <p style="color: var(--text-dim); margin-bottom: 1rem;">Texto enviado quando a venda for confirmada.</p>
+            <textarea rows="5" placeholder="Olá {{primeiro_nome}}! Aqui está seu acesso à sala VIP...">Olá {{primeiro_nome}}! 🔥 
+
+Seu acesso à SALA VIP foi liberado com sucesso!
+
+🚀 Clique no botão abaixo para entrar agora:
+{{link_acesso}}
+
+Aproveite o conteúdo exclusivo!</textarea>
+            <button class="btn btn-primary"><i class="material-icons">save</i> Salvar Copy</button>
+        </div>
+
+        <div class="card">
+            <h2>Vendas Recentes</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Status</th>
+                        <th>Data</th>
+                        <th>Valor</th>
+                    </tr>
+                </thead>
+                <tbody id="sales-list">
+                    <tr>
+                        <td>Carlos Silva</td>
+                        <td><span class="badge badge-success">PAGO</span></td>
+                        <td>18/03/2026 18:45</td>
+                        <td>R$ 29,90</td>
+                    </tr>
+                    <tr>
+                        <td>Mariana Costa</td>
+                        <td><span class="badge badge-success">PAGO</span></td>
+                        <td>18/03/2026 18:30</td>
+                        <td>R$ 29,90</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        // Simple logic to handle "connections"
+        document.querySelectorAll('.btn-primary, .btn-secondary').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="material-icons">sync</i> Processando...';
+                setTimeout(() => {
+                    this.innerHTML = '<i class="material-icons">check</i> Sucesso!';
+                    setTimeout(() => this.innerHTML = originalText, 2000);
+                }, 1500);
+            });
+        });
+
+        // Sales list could be updated via Baserow fetch in the future
+    </script>
+</body>
+</html>
